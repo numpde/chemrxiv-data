@@ -17,44 +17,53 @@
 
     <section>
       <h2>Admission</h2>
-      <p>A retained record must stand on its own: the HTML identifies the source-defined compound, material, sample, mixture, state, or series; the analytical method or measured property; conditions the source attaches to the result or uses to distinguish the measured state; and the source-explicit result from the paper’s own experiment. It must be usable without consulting an omitted figure, guessing a comparator, or reconstructing a value. Eligibility depends on what the result characterizes, not merely on the method used or where the result is printed.</p>
+      <p>Transcribe source-written analytical results from the paper’s own experiments on source-defined compounds, materials, mixtures, samples, states, or series. Each analytical record must identify its subject, method or measured property, result, and the conditions and comparators needed to understand it. It must be usable without consulting an omitted figure or reconstructing a value.</p>
+      <p>Decide eligibility from the particular quantity or observation, not the purpose of the experiment, its location in the paper, or the method’s name. An analytical result does not become ineligible because it was measured during synthesis, catalysis, degradation, calibration, or device testing. The exclusions below apply to individual results, not whole experiments.</p>
       <p>Retain every source-defined analytical block that meets these requirements. In a mixed block, retain every eligible analytical result and sample member while applying the omissions below. Do not cherry-pick values or repeat a narrative restatement of the same data.</p>
     </section>
 
     <section>
       <h2>Retain</h2>
       <ul>
-        <li>Values and qualitative observations explicitly printed in prose, tables, captions, legends, or annotations</li>
+        <li>Measured analytical properties, observed features, and composition explicitly written in prose, tables, captions, legends, or annotations; labels that merely identify a sample, axis, or trace are not results</li>
         <li>NMR peak lists</li>
-        <li>Author-written assignments that map an observed analytical feature to a component, identity, state, phase, or artefact, with the source’s uncertainty preserved</li>
+        <li>Author-written local analytical assignments, including a specific identity, configuration, state, phase, or artefact established by the measurement, with the source’s evidence and uncertainty preserved</li>
         <li>Source-printed routine analytical reference values calculated from a stated composition, formula, or adduct</li>
         <li>Source-printed estimates, fits, ratios, and averages derived from a retained experimental measurement when the source states the basis and any model or assumption needed to understand the value</li>
         <li>Explicit non-detections from completed measurements</li>
-        <li>Reaction-monitoring records that name the analytical method and report a time-resolved series or the signal, species, or composition of a defined sampled state</li>
+        <li>Reaction-monitoring records that name the analytical method and report signals, species, or composition of defined sampled states, including time-resolved concentration, yield, or conversion series; the bare terminal outcomes and performance metrics listed below remain excluded</li>
       </ul>
     </section>
 
     <section>
       <h2>Omit</h2>
       <ul>
-        <li>Values inferred from spectra, plots, images, structures, or graphical position</li>
-        <li>Simulations, predicted sample properties, calculated spectra or patterns, and assignments that the source states were obtained from or depend on computation; retain an independently reported experimental assignment but omit its computational rationale</li>
+        <li>Values, trends, peak lists, identities, or assignments inferred by the transcriber from spectra, plots, images, structures, or graphical position. Inspect rendered pages to verify written content; do not reconstruct results from graphics</li>
+        <li>Simulations, predicted sample properties, calculated spectra or patterns, and assignments dependent on those predictions. This does not exclude the source-reported analytical estimates and fits allowed above. Retain an independently reported experimental assignment but omit its computational rationale</li>
         <li>Qualitative observations that do not state an observed feature, state, or result; relational observations that also omit the direction or comparator</li>
         <li>Proposed mechanisms, causes, and explanations beyond a local analytical feature assignment</li>
-        <li>Biological or functional assays and results about the performance of a sample in an intended task, or about the performance, calibration, robustness, transferability, or optimization of an instrument, method, workflow, platform, process, or device—including catalytic activity, sensing performance, energy storage or delivery, separation throughput, device efficiency, or durability—rather than what the sample is, contains, or exhibits under analytical measurement</li>
-        <li>Synthesis, work-up, purification, synthetic or isolated yield, reaction-screening or optimization endpoints, lone terminal conversion or consumption outcomes, isolation, incidental isolation appearance, and preparation details</li>
+        <li>Biological activity and functional performance, including catalytic activity, sensing performance, energy storage or delivery, separation throughput, device efficiency, and durability metrics; also instrument, method, workflow, or platform calibration, accuracy, robustness, transferability, and optimization results. Time resolution or use of an analytical method does not make a performance metric eligible. Retention times of named standards, protein concentrations, and post-cycling phase compositions are analytical results; method-transfer accuracy, enzyme activity, and capacity retention are performance results</li>
+        <li>Synthesis, work-up, purification, isolated yields, yield or conversion comparisons used to screen or optimize reaction conditions, bare terminal yield, conversion, or consumption outcomes, incidental isolation appearance, and preparation details beyond those needed to identify a retained measured state. An analytical result printed beside a preparation, such as an Rf value, remains eligible</li>
         <li>Literature-only comparator data and generic statements that identity, purity, structure, or literature agreement was confirmed without a textual analytical result</li>
         <li>Standalone database links, accession codes, and deposition numbers; if the source itself reports an eligible analytical result associated with one of these identifiers, retain the identifier—not externally hosted database content—as context within that result’s record</li>
-        <li>Unavailable, unacquired, or unsuccessful measurements that yielded no result</li>
+        <li>Measurements that were unavailable, unacquired, or unsuccessful and yielded no analytical result; describe missing or untranscribed data in coverage notes as specified below</li>
         <li>Anything inferred, newly calculated, reconciled, or scientifically interpreted by the extractor</li>
       </ul>
+    </section>
+
+    <section>
+      <h2>Context and coverage</h2>
+      <p>Keep source-explicit conditions, calibration references, replicate counts, precision, limitations, and reporting qualifiers attached to an eligible result. They need not qualify as independent results. Preserve local conclusions tied to concrete analytical evidence; do not remove a clause merely because it says “confirmed,” “control,” “assay,” or “reproducibility.” Omit standalone method-performance claims and broader mechanistic explanations.</p>
+      <p>A single sampled-state record must report an analytical feature, species identification, or composition beyond a yield or fraction converted or consumed. Naming NMR and adding reaction conditions to “80 % yield after 2 h” does not make it eligible. An assigned resonance, product-to-byproduct ratio, or inventory of detected components can qualify, including at the reaction endpoint or within a screening experiment; the accompanying screening comparison remains excluded.</p>
+      <p>For ratios and percentages, retain the source’s reporting basis or denominator. A retained composition record may include component amounts and their total on a feed-normalized basis; do not relabel these as fractions of the analyzed mixture. A standalone process-yield or recovery result remains excluded.</p>
+      <p>Preserve useful notes that data were not found or that image data were not transcribed, including sample-specific placeholders with no transcribed result. These document coverage and are not analytical results. Distinguish a completed non-detection from a missing result, an untranscribed image, or an unavailable source. A page containing only coverage notes has no retained analytical data.</p>
     </section>
 
     <section>
       <h2>Representation</h2>
       <p>Collection-authored captions and row labels identify the source owner, method, and conditions without adding scientific meaning. Preserve result text, values, units, qualifiers, notation, and anomalies without scientific paraphrase. Correct notation only when the source unambiguously identifies the same chemical species and the correction changes no value, assignment, or uncertainty; otherwise preserve the anomaly. Never recompute a value or resolve a discrepancy.</p>
       <p>Use Unicode superscript and subscript characters for typographic scripts. For example, write <code>76 m² g⁻¹</code>, <code>cm⁻¹</code>, <code>10⁵</code>, and <code>CO₂</code>, not baseline stand-ins such as <code>m2 g-1</code>, <code>cm−1</code>, or <code>10^5</code>, and not HTML <code>&lt;sup&gt;</code> or <code>&lt;sub&gt;</code> elements. Apart from an unambiguous correction allowed above, do not rewrite the source notation.</p>
-      <p>Use one <code>&lt;article&gt;</code> and one <code>&lt;table&gt;</code> for each owner or explicitly joint series. The <code>&lt;caption&gt;</code> contains its source name or description. Put a source identifier in an Identifier row when present. Every other row reports a method or measured property and its result, or a source-explicit method-specific condition, sample qualifier, or reporting qualifier attached to that result.</p>
+      <p>Use one <code>&lt;article&gt;</code> and one <code>&lt;table&gt;</code> for each source-defined sample, state, or explicitly joint series. The <code>&lt;caption&gt;</code> contains its source name or description. Put a source identifier in an Identifier row when present. Other rows contain analytical results, their attached conditions and qualifiers, or explicit coverage notes. A coverage-only article must identify the sample and method, state what was not transcribed or found, and cite its source.</p>
       <p>Represent an exact Main/SI duplicate once and cite both sources. Keep differing results separate with unambiguous provenance. Put page provenance in the article <code>&lt;footer&gt;</code>, using physical PDF pages for <cite>Main</cite> and printed SI page labels when present, otherwise physical SI PDF pages. Do not put page, figure, or table references in captions or method labels.</p>
       <p>Cite the DOI in the document header and do not link to local files. If searched data were not found, say what was not found and where, using “was not found” or “were not found.” Describe the verified supporting-information situation precisely. State when it is appended to the main paper. Otherwise, if no separate supporting information file was found among the files available from the ChemRxiv record, state that and, when true, that the main paper refers to supporting information. Name a specific file format only when that format is itself a verified fact. Do not claim that supporting information does not exist. Do not create empty articles or append terminal punctuation to header notes, captions, cells, or footers.</p>
     </section>
