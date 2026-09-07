@@ -34,6 +34,7 @@
 
     <section>
       <h2>Procedure</h2>
+      <p>Interleave inspection, drafting, and subworker checks page by page; the headings below do not prescribe separate whole-paper passes.</p>
       <ol>
         <li>
           <h3>Establish the source set</h3>
@@ -47,7 +48,7 @@
             appropriate to its format. File format does not determine eligibility.
             If a source cannot be inspected completely, or an eligible record
             cannot be given a source locator accepted by the scope and validator,
-            leave the paper incomplete and do not write its page or index row. Do
+            leave the paper incomplete and do not finalize its page or add an index row. Do
             not discard a source or treat partial coverage as complete. The local
             source set proves only what was acquired for this repository.
           </p>
@@ -56,9 +57,10 @@
         <li>
           <h3>Inspect every source</h3>
           <p>
-            Use searchable text to locate candidate analytical records, then verify
-            them in a directly inspected source representation. Inspect every PDF
-            page and verify retained records against rendered pages. Read written
+            Read each source page in order, using searchable text where reliable.
+            Inspect rendered pages to verify retained records and wherever text
+            extraction cannot reliably expose written content. Complete coverage
+            does not require rendering every text-only page. Read written
             results in captions, legends, and annotations; do not infer values,
             trends, peak lists, or assignments from the graphics. For other
             formats, inspect all content that can carry documentary information,
@@ -72,6 +74,17 @@
 
         <li>
           <h3>Write the paper page</h3>
+          <p>
+            Draft incrementally. A data-positive source page contains at least one
+            analytical result eligible under the scope. After transcribing that
+            page, give its source and the corresponding HTML additions or changes
+            to an independent low-cost subworker to check accuracy, scope,
+            completeness, and provenance. Resolve substantiated findings before
+            proceeding to the next source page. Do not draft the whole paper first
+            and defer these checks to a final review. Pages without eligible data
+            need no page-level subworker check; preserve useful coverage notes
+            under the scope.
+          </p>
           <p>
             Apply the collection scope record by record, follow the established
             paper-page format, and satisfy the validator. Name the HTML after the
@@ -96,16 +109,18 @@
         </li>
 
         <li>
-          <h3>Audit the paper page</h3>
+          <h3>Check paper-level completeness</h3>
           <p>
             Compare the bibliography metadata and every retained caption,
             identifier, label, value, qualifier, and locator with the source in a
             second pass. Check that no eligible record or necessary qualifier was
             skipped and that exclusions follow the reported result rather than
-            the surrounding experiment’s purpose. Have a source-aware reviewer
-            who did not transcribe the page challenge
+            the surrounding experiment’s purpose. This final completeness pass
+            supplements, rather than replaces, the page-level subworker checks.
+            Have a source-aware reviewer who did not transcribe the paper check
             coverage, scope decisions, transcription, record grouping, and
-            provenance; fix every substantiated defect.
+            provenance, including coverage and exclusions for negative papers;
+            fix every substantiated defect before finalizing.
           </p>
         </li>
 
@@ -152,6 +167,7 @@
         every acquired main paper has an audited page, every paper page has exactly
         one accurate dated-index row, the dated index is linked from
         <code>ext/index.html</code>, and the final validation command passes.
+        A commit is a checkpoint, not completion of an unfinished requested batch.
       </p>
     </section>
   </main>
