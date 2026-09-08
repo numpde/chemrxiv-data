@@ -20,9 +20,9 @@
       <h2>Authority</h2>
       <p>
         Use <a href="../scope.html">the collection scope</a> to decide what to
-        retain and how to represent it. The main paper and acquired supporting
-        information are the scientific sources. Files and acquisition notes in
-        <code>data/YYYY-MM-DD/</code> establish only which sources were acquired or
+        retain and how to represent it. The main paper and supporting-information
+        reports within that scope are the transcription sources. Files and
+        acquisition notes in <code>data/YYYY-MM-DD/</code> establish only which sources were acquired or
         absent. Follow the established paper-page and dated-index formats and use
         the validator without gaming it. Existing pages are structural examples,
         not scientific sources or precedents for eligibility. The validator checks
@@ -44,29 +44,32 @@
             not mix versions or use existing HTML as a scientific source.
           </p>
           <p>
-            Inspect every acquired source completely with a safe, read-only method
-            appropriate to its format. File format does not determine eligibility.
-            If a source cannot be inspected completely, or an eligible record
-            cannot be given a source locator accepted by the scope and validator,
+            Apply the scope’s source-coverage boundary before transcription.
+            Identify attachments only enough to distinguish reports from datasets;
+            record excluded datasets without auditing their contents for results.
+            Inspect every in-scope report completely with a safe, read-only method.
+            If a report cannot be inspected completely, a source’s classification
+            remains unresolved, or an eligible record cannot be given a source
+            locator accepted by the scope and validator,
             leave the paper incomplete and do not finalize its page or add an index row. Do
-            not discard a source or treat partial coverage as complete. The local
-            source set proves only what was acquired for this repository.
+            not silently discard a report or treat partial report coverage as
+            complete. The local source set proves only what was acquired for this repository.
           </p>
         </li>
 
         <li>
-          <h3>Inspect every source</h3>
+          <h3>Inspect every in-scope report</h3>
           <p>
             Read each source page in order, using searchable text where reliable.
             Inspect rendered pages to verify retained records and wherever text
             extraction cannot reliably expose written content. Complete coverage
             does not require rendering every text-only page. Read written
             results in captions, legends, and annotations; do not infer values,
-            trends, peak lists, or assignments from the graphics. For other
-            formats, inspect all content that can carry documentary information,
-            including tables, sheets, notes, annotations, and embedded documents;
-            recursively inspect documentary files inside archives. Never execute
-            macros, scripts, embedded programs, or other active content. A search
+            trends, peak lists, or assignments from the graphics. For non-PDF
+            reports, inspect all report content, including tables, notes,
+            annotations, and embedded report documents. Classify archive members
+            and inspect the reports within them; do not process dataset members.
+            Never execute macros, scripts, embedded programs, or other active content. A search
             hit is not proof of a complete record, and a failed search is not proof
             that no record exists.
           </p>
@@ -100,10 +103,11 @@
             image data were not transcribed is not itself an analytical result.
           </p>
           <p>
-            Create a negative page only after complete inspection of every acquired
-            source finds no eligible analytical result; coverage-only articles do
+            Create a negative page only after complete inspection of every in-scope
+            report finds no eligible analytical result; coverage-only articles do
             not make a page positive. Use acquisition evidence and the
-            scope’s wording to describe the supporting-information situation; local
+            scope’s wording to describe the supporting-information situation and
+            excluded datasets. Limit absence claims to the inspected reports; local
             absence does not prove nonexistence.
           </p>
         </li>
@@ -163,7 +167,8 @@
     <section>
       <h2>Completion</h2>
       <p>
-        A date is complete when every acquired source has been inspected completely,
+        A date is complete when every in-scope report has been inspected completely,
+        attached datasets have been identified and their exclusion noted,
         every acquired main paper has an audited page, every paper page has exactly
         one accurate dated-index row, the dated index is linked from
         <code>ext/index.html</code>, and the final validation command passes.
