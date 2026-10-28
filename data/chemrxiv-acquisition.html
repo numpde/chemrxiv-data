@@ -11,9 +11,10 @@
     <header>
       <h1>ChemRxiv acquisition method</h1>
       <p>
-        This procedure collects every ChemRxiv paper for a date, together with
-        all available Supporting Information (SI). Download and verify each
-        submission completely before starting the next.
+        Collect every ChemRxiv version posted on the requested date, together
+        with all files supplied as Supporting Information (SI) for that version.
+        Download and verify one versioned DOI at a time. Acquisition includes
+        datasets that the <a href="../scope.html">transcription scope</a> excludes.
       </p>
     </header>
 
@@ -21,16 +22,25 @@
       <li>
         <p><strong>Build the daily manifest.</strong></p>
         <p>
-          Query Crossref for every ChemRxiv <code>posted-content</code> record on
-          one exact date. Write a <code>manifest.json</code> that records the
-          query, retrieval time, source, and DOIs.
+          From the repository root, query Crossref for ChemRxiv
+          <code>posted-content</code> records whose posted date is the requested
+          <code>YYYY-MM-DD</code>, including revisions. This is the version’s
+          posting date, not the download date or bibliographic year. The helper
+          follows pagination and writes <code>data/YYYY-MM-DD/manifest.json</code>
+          with the query, retrieval time, source, and DOIs.
         </p>
         <pre><code>python3 scripts/fetch_daily_manifest.py YYYY-MM-DD</code></pre>
+        <p>The helper replaces an existing manifest. Preserve recorded verification evidence and manual corrections when refreshing it.</p>
         <p>
-          Process calendar dates in order, including weekends. If discovery is
-          empty or inconclusive, check the ChemRxiv listing before
-          deciding that the date is empty. Preserve a checked empty date as an
-          empty dated manifest.
+          Process calendar dates in order, including weekends. Crossref is a
+          discovery source, not proof of complete ChemRxiv coverage. If discovery
+          is empty or inconclusive, or a discrepancy is found, check the ChemRxiv
+          listing and version records for that date. Record the check and any
+          additions with the manifest, preserving their provenance.
+          Leave conflicting dates or versions unresolved rather than silently
+          choosing one. A blocked or incomplete check leaves that discovery
+          question unresolved. Preserve a verified empty date as an empty dated manifest
+          with its verification evidence.
         </p>
       </li>
 
@@ -46,9 +56,11 @@
       <li>
         <p><strong>Download one submission at a time.</strong></p>
         <p>
-          Download one submission and all its SI into
-          <code>data/YYYY-MM-DD/</code>. Verify that submission completely before
-          starting the next.
+          Download the main paper and all SI for the manifest’s exact versioned
+          DOI into <code>data/YYYY-MM-DD/</code>. Do not substitute a newer
+          version. Finish verification before starting the next DOI. A confirmed
+          withdrawal can be accounted for with an evidence-backed note. If a
+          download remains unresolved, stop and report it as pending.
         </p>
         <p>
           Download files serially. If a transfer times out, check whether it is
@@ -68,9 +80,11 @@
             <code>*-si-additional.zip</code> archive.
           </li>
           <li>
-            A <code>*-si.txt</code> note when no separate Supporting Information
-            is available. Record withdrawals or unavailable files explicitly;
-            do not describe an acquisition failure as absence of SI.
+            A <code>*-si.txt</code> note when no separate SI file was found on the
+            inspected record for that version. Include the record URL and check
+            date, and state when SI is appended to the main PDF. Distinguish a
+            confirmed withdrawal or publisher-reported unavailable file from a
+            failed download; an unresolved file does not satisfy acquisition.
           </li>
         </ul>
       </li>
@@ -79,18 +93,27 @@
         <p><strong>Keep downloaded content inert.</strong></p>
         <p>
           Never execute downloaded code, macros, scripts, installers, or other
-          active content. The current helper skips videos; if the article lists
-          one, it remains outstanding until acquired and checked. A helper's
-          video-only note does not satisfy the requirement to retain all SI.
+          active content. Check files with readers or inspection tools that do
+          not execute embedded content.
         </p>
       </li>
 
       <li>
         <p><strong>Verify this DOI before advancing.</strong></p>
         <p>
-          Revisit the article and compare its current-version SI links with the
-          retained files. An incomplete page is not evidence that SI is absent.
-          Write a no-SI note only after confirming absence.
+          Revisit the record for the exact versioned DOI and compare all its SI
+          links with the retained files or archive members. Check file identity
+          as well as filenames. Do not exclude a listed file merely because an
+          earlier version supplied a file with the same name. An incomplete page
+          is not evidence that SI is absent; a no-SI note must describe the
+          inspected record, not assert that SI does not exist.
+        </p>
+        <p>
+          The current download helper skips videos and can omit SI whose filename
+          also occurs in the preceding version. Check the article’s full SI list
+          independently of the helper’s selected links and success output.
+          Any omitted file remains outstanding until acquired and checked; a
+          helper-generated no-SI or video-only note is not sufficient evidence.
         </p>
         <p>
           Check PDFs with <code>pdfinfo</code> and inspect text with
@@ -98,24 +121,24 @@
           <code>unzip -tq</code> and inspect their contents inertly. Establish file
           identity from the DOI, download provenance, authors, and contents;
           a missing or variant title alone is not a failure. Confirm that every
-          live SI item is accounted for and no incomplete transfer remains
-          before starting the next DOI.
+          SI item listed for the requested version is accounted for and no
+          incomplete transfer remains before starting the next DOI.
         </p>
       </li>
 
       <li>
-        <p><strong>Validate the completed date.</strong></p>
+        <p><strong>Check whether the date is complete.</strong></p>
         <ul>
           <li>Check PDF signatures, readability, and paper identity.</li>
           <li>Check ZIP, DOCX, and XLSX container integrity.</li>
           <li>Confirm that every retained DOI occurs in the manifest.</li>
-          <li>Account for every manifest DOI with verified files or an explicit unresolved or withdrawal note.</li>
+          <li>Account for every manifest DOI. An unresolved note records pending work; it does not make that DOI complete. Record confirmed withdrawals explicitly.</li>
           <li>
-            Confirm that every main paper has all current-version Supporting
-            Information or a verified no-SI note.
+            Confirm that every main paper has all SI listed for its exact
+            version, or a verified note that no separate SI file was found.
             Report unresolved acquisitions as incomplete.
           </li>
-          <li>Confirm that no partial downloads or temporary files remain.</li>
+          <li>Before declaring completion, confirm that no partial downloads or temporary files remain. During an interrupted acquisition, preserve usable files and resumable transfers.</li>
         </ul>
       </li>
 
@@ -129,10 +152,12 @@
       </li>
 
       <li>
-        <p><strong>Leave publication explicit.</strong></p>
+        <p><strong>Keep commits scoped to the authorized work.</strong></p>
         <p>
-          Make scoped local commits whenever a meaningful change is ready and
-          checked. Publish or push only when authorized.
+          This acquisition procedure calls for scoped local commits of checked
+          acquisition changes. It does not authorize committing extraction pages;
+          follow the <a href="chemrxiv-processing.html">processing procedure</a>
+          for those. Publish or push only when authorized.
         </p>
       </li>
     </ol>

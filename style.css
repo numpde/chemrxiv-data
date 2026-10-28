@@ -87,6 +87,10 @@ thead + tbody td {
   white-space: nowrap;
 }
 
+thead + tbody th:first-child {
+  min-width: 28ch;
+}
+
 tbody th {
   font-weight: 600;
 }

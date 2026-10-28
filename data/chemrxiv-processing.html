@@ -22,8 +22,10 @@
         Use <a href="../scope.html">the collection scope</a> to decide what to
         retain and how to represent it. The main paper and supporting-information
         reports within that scope are the transcription sources. Files and
-        acquisition notes in <code>data/YYYY-MM-DD/</code> establish only which sources were acquired or
-        absent. Follow the established paper-page and dated-index formats and use
+        acquisition notes in <code>data/YYYY-MM-DD/</code> identify acquired files,
+        checks of the version’s ChemRxiv record, and unresolved acquisitions.
+        A missing local file is not evidence that the record supplies no SI.
+        Follow the established paper-page and dated-index formats and use
         the validator without gaming it. Existing pages are structural examples,
         not scientific sources or precedents for eligibility. The validator checks
         paper-page structure and notation, plus dated-index paper links and titles.
@@ -34,25 +36,30 @@
 
     <section>
       <h2>Procedure</h2>
-      <p>Interleave inspection, drafting, and subworker checks page by page; the headings below do not prescribe separate whole-paper passes.</p>
+      <p>The transcriber inspects each source page and drafts its eligible results. Pages with eligible results receive an independent check before proceeding. Interleave these steps page by page; the headings below do not prescribe separate whole-paper passes. “Paper page” below means the output HTML document, not a page of the source PDF.</p>
       <ol>
         <li>
           <h3>Establish the source set</h3>
           <p>
             Inventory the main paper and every acquired supporting-information
-            source for the same versioned DOI in <code>data/YYYY-MM-DD/</code>. Do
-            not mix versions or use existing HTML as a scientific source.
+            source for the same versioned DOI in <code>data/YYYY-MM-DD/</code>.
+            Check the manifest and acquisition notes for missing files or
+            unresolved discovery. Keep those gaps visible; inspection of local
+            files cannot establish complete acquisition. Do not mix versions or
+            use existing HTML as a scientific source.
           </p>
           <p>
             Apply the scope’s source-coverage boundary before transcription.
             Identify attachments only enough to distinguish reports from datasets;
             record excluded datasets without auditing their contents for results.
             Inspect every in-scope report completely with a safe, read-only method.
-            If a report cannot be inspected completely, a source’s classification
-            remains unresolved, or an eligible record cannot be given a source
-            locator accepted by the scope and validator,
-            leave the paper incomplete and do not finalize its page or add an index row. Do
-            not silently discard a report or treat partial report coverage as
+            If acquisition for this DOI is unresolved, a report cannot be
+            inspected completely, a source’s classification remains unresolved,
+            or an eligible record cannot be given an unambiguous source locator
+            accepted by the scope and validator, leave the paper incomplete.
+            Do not finalize its page or add an index row. Keep unfinished drafts
+            outside <code>ext/</code>, so its paper pages and indexes contain only
+            finalized work. Do not silently discard a report or treat partial report coverage as
             complete. The local source set proves only what was acquired for this repository.
           </p>
         </li>
@@ -80,20 +87,36 @@
           <p>
             Draft incrementally. A data-positive source page contains at least one
             analytical result eligible under the scope. After transcribing that
-            page, give its source and the corresponding HTML additions or changes
-            to an independent low-cost subworker to check accuracy, scope,
-            completeness, and provenance. Resolve substantiated findings before
-            proceeding to the next source page. Do not draft the whole paper first
+            page, give its source file, physical page number, and current HTML
+            to an independent low-cost subworker who did not write those records.
+            Use <a href="../prompts/verify-characterization-page.txt">the page-check prompt</a>
+            to check accuracy, scope, completeness, and provenance. Supply the
+            mapping to printed SI page labels when these differ. The prompt’s
+            physical page numbering applies to PDFs, including a fixed export
+            of a non-PDF report retained and identified as required by the scope.
+            Distinguish rendered pagination from source-printed labels in the handoff.
+            Reports without stable page locators remain subject to the scope’s locator limitation.
+            Resolve substantiated findings before proceeding to the next source
+            page. Do not draft the whole paper first
             and defer these checks to a final review. Pages without eligible data
             need no page-level subworker check; preserve useful coverage notes
             under the scope.
           </p>
           <p>
+            When a record needs context or a continuation on another page,
+            inspect that material to complete and check the record before
+            advancing to unrelated results. A claim absent from the current
+            page is not verified merely because the record cites other pages.
+          </p>
+          <p>
             Apply the collection scope record by record, follow the established
             paper-page format, and satisfy the validator. Name the HTML after the
             main-paper source stem, without its extension, and place it in
-            <code>ext/YYYY-MM-DD/</code>. Read the authors, title, year, and
-            versioned DOI from the main paper; render the title in sentence case.
+            <code>ext/YYYY-MM-DD/</code> when finalized. Read the authors, title,
+            and year from the main paper and verify the versioned DOI against
+            acquisition provenance. If the PDF omits the DOI or version, use the
+            verified ChemRxiv version record; do not guess. Render the title in
+            sentence case while preserving proper names and scientific notation.
             In the paper bibliography, link only the DOI.
           </p>
           <p>
@@ -118,8 +141,9 @@
             Compare the bibliography metadata and every retained caption,
             identifier, label, value, qualifier, and locator with the source in a
             second pass. Check that no eligible record or necessary qualifier was
-            skipped and that exclusions follow the reported result rather than
-            the surrounding experiment’s purpose. This final completeness pass
+            skipped, that every retained field has support somewhere in its
+            cited sources, and that exclusions follow the reported result rather
+            than the surrounding experiment’s purpose. This final completeness pass
             supplements, rather than replaces, the page-level subworker checks.
             Have a source-aware reviewer who did not transcribe the paper check
             coverage, scope decisions, transcription, record grouping, and
@@ -145,15 +169,18 @@
 
         <li>
           <h3>Validate the change</h3>
-          <p>During paper processing, run:</p>
-          <pre><code>python3 scripts/validate_characterization_html.py ext/YYYY-MM-DD/MAIN-SOURCE-STEM.html</code></pre>
-          <p>Before completing a date, run:</p>
+          <p>From the repository root, validate the actual draft path before finalizing it:</p>
+          <pre><code>python3 scripts/validate_characterization_html.py PATH/TO/DRAFT.html</code></pre>
+          <p>Before completing a date that has finalized paper pages, run:</p>
           <pre><code>python3 scripts/validate_characterization_html.py ext/YYYY-MM-DD/</code></pre>
           <p>
             Fix the underlying defect behind every reported problem; do not bypass
             or game the validator by suppressing diagnostics, weakening required
-            content or structure, or changing source data merely to pass. Review
-            the dated index manually for one-to-one paper coverage and accurate
+            content or structure, or changing source data merely to pass. If a
+            diagnostic conflicts with verified source content or the scope,
+            report the conflict and leave finalization pending until it is
+            resolved; a heuristic diagnostic does not authorize a scientific edit.
+            Review the dated index manually for one-to-one paper coverage and accurate
             titles and analysis cells. Verify the date link in
             <code>ext/index.html</code>. Run <code>git status</code> and inspect the
             diff to ensure it contains only the intended paper pages, dated index,
@@ -167,11 +194,18 @@
     <section>
       <h2>Completion</h2>
       <p>
-        A date is complete when every in-scope report has been inspected completely,
-        attached datasets have been identified and their exclusion noted,
-        every acquired main paper has an audited page, every paper page has exactly
-        one accurate dated-index row, the dated index is linked from
-        <code>ext/index.html</code>, and the final validation command passes.
+        A date is complete only after the <a href="chemrxiv-acquisition.html">acquisition checks</a>
+        account for every expected versioned DOI and its SI, with no unresolved
+        discovery or downloads. Every available main paper must have an audited
+        HTML page based on complete inspection of its in-scope reports, with
+        excluded datasets accounted for. Confirmed withdrawals without a main
+        paper remain documented in acquisition notes; do not fabricate a
+        transcription page for them. Every finalized paper page must have exactly
+        one accurate dated-index row. When there are finalized paper pages,
+        link their dated index from <code>ext/index.html</code> and run the final
+        validation command. A verified date with no available main papers
+        needs only its acquisition record, not an empty extraction index.
+        If only part of a date was processed, report that subset and what remains.
         A commit is a checkpoint, not completion of an unfinished requested batch.
       </p>
     </section>
