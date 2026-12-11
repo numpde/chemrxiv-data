@@ -93,6 +93,7 @@ thead + tbody th:first-child {
 
 tbody th {
   font-weight: 600;
+  overflow-wrap: break-word;
 }
 
 tbody tr:nth-child(even) {
