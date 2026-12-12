@@ -17,7 +17,7 @@ from itertools import zip_longest
 from pathlib import Path
 
 
-INLINE_TAGS = {"title", "p", "caption", "th", "td", "footer"}
+INLINE_TAGS = {"title", "p", "h2", "li", "caption", "th", "td", "footer"}
 VOID_TAGS = {"link", "meta"}
 MARKER_BEFORE_NUMBER = re.compile(r"(?:•◊|•|◊)([ \t]*)(?=[+−-]?(?:\d|\.\d))")
 SOURCE_PRESENTATION_TERM_IN_LABEL = re.compile(r"\b(?:table|fig(?:ure)?)s?\b", re.IGNORECASE)
@@ -393,23 +393,76 @@ class SemanticValidator:
 
         self.expect_attrs(header, [])
         children = elements(header)
-        invalid_children = len(children) not in (1, 2) or any(child.tag != "p" for child in children)
-        if has_significant_text(header) or invalid_children:
-            self.problem(header, "<header> must contain a bibliographic <p> and at most one note <p>")
+        if not children or children[0].tag != "p" or has_significant_text(header):
+            self.problem(header, "<header> must begin with a bibliographic <p>")
             return
         self.validate_bibliography(children[0], document_year)
-        for note in children[1:]:
+        notes = children[1:]
+        labels = {"Source files (SHA-256 prefixes):", "Untranscribed data:"}
+        seen_lists: set[str] = set()
+        note_count = 0
+        index = 0
+        while index < len(notes):
+            note = notes[index]
+            if note.tag != "p":
+                self.problem(note, "header notes must be paragraphs or labelled source-file and omission lists")
+                index += 1
+                continue
             self.expect_attrs(note, [])
             self.expect_plain_text(note)
-            self.expect_no_terminal_punctuation(note, "header note")
+            label = text_content(note)
+            if label in labels:
+                if label in seen_lists:
+                    self.problem(note, "header lists must not be repeated")
+                seen_lists.add(label)
+                if index + 1 >= len(notes) or notes[index + 1].tag != "ul":
+                    self.problem(note, "a header list label must be followed by a nonempty <ul>")
+                    index += 1
+                    continue
+                listing = notes[index + 1]
+                self.validate_note_list(listing, label.removesuffix(":"))
+                if label == "Source files (SHA-256 prefixes):":
+                    self.validate_source_files(listing)
+                index += 2
+                continue
+            note_count += 1
             if MISSING_SUPPORTING_INFORMATION_PDF.search(text_content(note)):
                 self.problem(
                     note,
                     "describe missing supporting information as a file, not a PDF; name PDF "
                     "only when its format is itself a verified fact",
                 )
-        if note_required and len(children) == 1:
+            index += 1
+        if note_required and not note_count:
             self.problem(header, "a document without <article> elements must include a nonempty header note")
+
+    def validate_note_list(self, listing: Node, label: str) -> None:
+        """Keep source inventories and omissions in nonempty plain-text lists."""
+
+        self.expect_attrs(listing, [])
+        items = elements(listing)
+        if not items or has_significant_text(listing) or any(item.tag != "li" for item in items):
+            self.problem(listing, f"{label} must be a nonempty list of <li> entries")
+            return
+        for item in items:
+            self.expect_attrs(item, [])
+            self.expect_plain_text(item)
+            self.expect_no_terminal_punctuation(item, "header list entry")
+
+    def validate_source_files(self, listing: Node) -> None:
+        """Check roles, retained filenames and explicitly truncated SHA-256 hashes."""
+
+        seen: set[str] = set()
+        for item in elements(listing):
+            entry = text_content(item)
+            match = re.fullmatch(r"[^:\n]+: ([^/\\\n]+) — [0-9a-f]{12}", entry)
+            if not match:
+                self.problem(item, "source entries must name a role, filename and 12-character lowercase SHA-256 prefix")
+                continue
+            filename = match.group(1)
+            if filename in seen:
+                self.problem(item, f"source file {filename!r} is listed more than once")
+            seen.add(filename)
 
     def validate_bibliography(self, paragraph: Node, document_year: str | None) -> None:
         """Validate bibliography structure, punctuation, year agreement, and DOI presentation."""

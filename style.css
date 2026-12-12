@@ -106,6 +106,48 @@ article footer {
   font-size: 0.875rem;
 }
 
+.coverage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+
+.coverage-index tbody th:first-child {
+  max-width: 42ch;
+}
+
+.coverage-index tbody td {
+  min-width: 4ch;
+  max-width: 14ch;
+  white-space: normal;
+}
+
+.coverage-index tbody td:last-child {
+  min-width: 12ch;
+  max-width: 28ch;
+  white-space: normal;
+}
+
+.coverage-mark {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.coverage-cross {
+  display: inline-block;
+  font-size: 1.35em;
+  line-height: 0.8;
+  vertical-align: -0.04em;
+}
+
+.coverage-index .not-assessed {
+  text-align: left;
+  color: #59636e;
+}
+
 code {
   padding: 0.1em 0.3em;
   background: #f6f8fa;

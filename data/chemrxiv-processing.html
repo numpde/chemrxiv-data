@@ -122,21 +122,36 @@
             verified ChemRxiv version record; do not guess. Render the title in
             sentence case while preserving proper names and scientific notation.
             In the paper bibliography, link only the DOI.
+            Follow the bibliography with a plain source-file list naming each retained
+            source file, its role, and a 12-character SHA-256 prefix
+            computed from the actual retained bytes. Identify unprocessed dataset,
+            code and video attachments separately; omit generated exports, logs and
+            extraction caches. State any DOCX-to-PDF conversion in a short note;
+            when citations use the converted PDF, identify its page count and
+            physical page numbering.
           </p>
           <p>
             Apply exclusions to individual results within mixed blocks. Keep the
             conditions and qualifications attached to eligible results, and
             preserve useful coverage notes as specified in the scope. A note that
             image data were not transcribed is not itself an analytical result.
+            Present known omissions as a concise “Untranscribed data” list grouped
+            by method, with source locators; leave transcribed results in their
+            analytical tables. Keep acquisition limitations and source anomalies in
+            short paragraphs.
           </p>
           <p>
             When the user selects papers by NMR content and authorizes leaving
             other papers unprocessed, write a selection note naming the analyses
             found and the reports used for that decision. Explicitly state that
             the data were not extracted and the paper was left unprocessed.
+            Identify useful experimental figures left untranscribed where they
+            support the method’s coverage marks; preserve the distinction from
+            excluded predictions, literature results, and performance plots.
             This is a selection disposition, not an absence finding or a promise
-            of later extraction. Add the paper to the index with no extraction
-            marks, and move its task to Ready to publish once the note is checked.
+            of later extraction. Add the paper to the index with the source-supported
+            coverage marks defined in the scope, and move its task to Ready to publish
+            once the note is checked. Found but untranscribed data receive ×, not ✓.
           </p>
           <p>
             Create a negative page only after inspection of every available in-scope
@@ -166,12 +181,17 @@
         <li>
           <h3>Update the dated index</h3>
           <p>
-            Follow the established dated-index format. The dated index must contain
-            exactly one row for every sibling paper page and no other rows. Derive
-            each link, displayed title, and analysis-availability cell only from the
-            retained paper page; count only transcribed analytical results, not
-            coverage notes, identifiers, or acquisition settings alone. Do not
-            infer availability from the source documents. When creating a dated
+            Follow the scope’s <a href="../scope.html#index-coverage">index coverage rules</a>.
+            Include exactly one row for every sibling paper page. Create a local
+            paper page for each manifest entry added to the index, including papers
+            left unprocessed, with its verified bibliography, DOI, and explicit
+            coverage note. Link every index title to that local page; keep external
+            DOI links on paper pages. Derive method marks from checked source-coverage
+            evidence together with retained results; distinguish useful untranscribed
+            figures, unassessed methods, and source limitations. Coverage notes,
+            identifiers, and acquisition settings alone do not establish a transcribed
+            result. Preserve the existing bibliography when revising coverage without
+            retranscription. When creating a dated
             index, use an existing dated index as the structural reference and add
             its <code>YYYY-MM-DD/</code> directory
             link to <code>ext/index.html</code> in ascending date order.
