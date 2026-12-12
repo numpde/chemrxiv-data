@@ -36,7 +36,7 @@
 
     <section>
       <h2>Procedure</h2>
-      <p>The transcriber inspects each source page and drafts its eligible results. Pages with eligible results receive an independent check before proceeding. Interleave these steps page by page; the headings below do not prescribe separate whole-paper passes. “Paper page” below means the output HTML document, not a page of the source PDF.</p>
+      <p>Inspect every available in-scope source page and draft in bounded batches of related material, normally 5–10 pages or a short series of compound records. Independently check every data-bearing page in its batch; a separate handoff for each page is not required. “Paper page” below means the output HTML document, not a page of the source PDF.</p>
       <ol>
         <li>
           <h3>Establish the source set</h3>
@@ -53,14 +53,16 @@
             Identify attachments only enough to distinguish reports from datasets;
             record excluded datasets without auditing their contents for results.
             Inspect every in-scope report completely with a safe, read-only method.
-            If acquisition for this DOI is unresolved, a report cannot be
-            inspected completely, a source’s classification remains unresolved,
-            or an eligible record cannot be given an unambiguous source locator
-            accepted by the scope and validator, leave the paper incomplete.
-            Do not finalize its page or add an index row. Keep unfinished drafts
-            outside <code>ext/</code>, so its paper pages and indexes contain only
-            finalized work. Do not silently discard a report or treat partial report coverage as
-            complete. The local source set proves only what was acquired for this repository.
+            After a reasonable exact-version acquisition check, document unavailable
+            reports, unreadable values, and other source limitations on the paper
+            page and in the acquisition notes. Finalize the available, reviewed
+            transcription with those limitations visible; these gaps alone do not
+            block it or its index row. Do not describe partial source coverage as
+            complete, invent missing values, or mix versions. Keep work that has
+            not yet been inspected and checked in a draft outside <code>ext/</code>.
+            Resolve source attribution and locator ambiguity before retaining an
+            affected result. The local source set proves only what was acquired
+            for this repository.
           </p>
         </li>
 
@@ -85,28 +87,30 @@
         <li>
           <h3>Write the paper page</h3>
           <p>
-            Draft incrementally. A data-positive source page contains at least one
-            analytical result eligible under the scope. After transcribing that
-            page, give its source file, physical page number, and current HTML
-            to an independent low-cost subworker who did not write those records.
-            Use <a href="../prompts/verify-characterization-page.txt">the page-check prompt</a>
-            to check accuracy, scope, completeness, and provenance. Supply the
-            mapping to printed SI page labels when these differ. The prompt’s
-            physical page numbering applies to PDFs, including a fixed export
-            of a non-PDF report retained and identified as required by the scope.
-            Distinguish rendered pagination from source-printed labels in the handoff.
-            Reports without stable page locators remain subject to the scope’s locator limitation.
-            Resolve substantiated findings before proceeding to the next source
-            page. Do not draft the whole paper first
-            and defer these checks to a final review. Pages without eligible data
-            need no page-level subworker check; preserve useful coverage notes
-            under the scope.
+            Extract searchable text once per report and reuse it. Render pages
+            where text extraction loses written content, scripts, or layout;
+            prepare nearby images and crops together. Transcribe routine peak
+            lists and tables in bounded batches, keeping each compound or
+            continuing record together. Use focused page checks for ambiguous
+            notation, conflicting sources, or uncertain assignments.
           </p>
           <p>
-            When a record needs context or a continuation on another page,
-            inspect that material to complete and check the record before
-            advancing to unrelated results. A claim absent from the current
-            page is not verified merely because the record cites other pages.
+            Give an independent reviewer the batch's source files, explicit
+            physical page list, printed-label mapping, and changed HTML records.
+            Use <a href="../prompts/verify-characterization-page.txt">the source-check prompt</a>
+            for every data-bearing page in that batch. Share already verified
+            method context once; do not require repeated reads of the entire draft.
+            Check all eligible written results, not a sample. Reports without
+            stable locators remain subject to the scope's locator limitation.
+          </p>
+          <p>
+            Continue drafting unrelated material in the same paper while a batch
+            is checked. Resolve findings before finalization or before work that
+            depends on them. Recheck disputed scientific fields against the source;
+            routine formatting fixes need no acknowledgment round trip. On a
+            follow-up, check the changed fields and their necessary context rather
+            than repeating an accepted batch. Validate after coherent batches and
+            after final integration, not after each row.
           </p>
           <p>
             Apply the collection scope record by record, follow the established
@@ -126,7 +130,16 @@
             image data were not transcribed is not itself an analytical result.
           </p>
           <p>
-            Create a negative page only after complete inspection of every in-scope
+            When the user selects papers by NMR content and authorizes leaving
+            other papers unprocessed, write a selection note naming the analyses
+            found and the reports used for that decision. Explicitly state that
+            the data were not extracted and the paper was left unprocessed.
+            This is a selection disposition, not an absence finding or a promise
+            of later extraction. Add the paper to the index with no extraction
+            marks, and move its task to Ready to publish once the note is checked.
+          </p>
+          <p>
+            Create a negative page only after inspection of every available in-scope
             report finds no eligible analytical result; coverage-only articles do
             not make a page positive. Use acquisition evidence and the
             scope’s wording to describe the supporting-information situation and
@@ -138,17 +151,15 @@
         <li>
           <h3>Check paper-level completeness</h3>
           <p>
-            Compare the bibliography metadata and every retained caption,
-            identifier, label, value, qualifier, and locator with the source in a
-            second pass. Check that no eligible record or necessary qualifier was
-            skipped, that every retained field has support somewhere in its
-            cited sources, and that exclusions follow the reported result rather
-            than the surrounding experiment’s purpose. This final completeness pass
-            supplements, rather than replaces, the page-level subworker checks.
-            Have a source-aware reviewer who did not transcribe the paper check
-            coverage, scope decisions, transcription, record grouping, and
-            provenance, including coverage and exclusions for negative papers;
-            fix every substantiated defect before finalizing.
+            Reuse the independent batch checks as the field-level accuracy review.
+            Finish with one source-aware coverage audit of the bibliography,
+            source-page inventory, exclusions, record grouping, provenance, and
+            declared limitations. Ensure that every available in-scope page was
+            inspected and every data-bearing batch was checked; include negative
+            papers. Focus additional source checks on unreviewed material,
+            integration changes, and unresolved findings. Do not repeat a complete
+            field-by-field pass over records already accepted and unchanged.
+            Fix substantiated defects before finalizing.
           </p>
         </li>
 
@@ -192,12 +203,47 @@
     </section>
 
     <section>
+      <h2>Commit discipline</h2>
+      <p>
+        Commit only when authorized. Confirm the repository, branch, upstream,
+        and existing staged and unstaged work; preserve unrelated changes.
+        Commit small, coherent slices after focused validation and an independent
+        read-only audit of the actual diff. Resolve substantiated findings before
+        committing. Stage explicit paths or selected hunks, then inspect the
+        staged diff to confirm that it contains exactly the intended change.
+      </p>
+      <p>
+        Use a concise imperative subject and a brief body explaining the problem,
+        why the chosen approach fits, and the resulting solution. Include relevant
+        validation and unresolved limitations. For transcription changes, identify
+        the model that performed the transcription in the body, using
+        <code>Transcribed by MODEL.</code>; include the exact model identifier and
+        known quantization, inference setup, and reasoning effort when available.
+        Attribute multiple transcribers to their respective portions when needed.
+        Do not substitute the committing or reviewing model for the transcriber,
+        or guess missing attribution details.
+      </p>
+      <p>
+        Fold purely corrective iterations into their owning unpublished local
+        commit by amendment or fixup and squash; keep distinct changes separate.
+        Never rewrite user-owned, shared, or published history. A temporary
+        non-green local checkpoint must name the expected failure and a bounded
+        closure step; it does not authorize finalizing incomplete paper pages.
+        Restore a validated state before publishing or final handoff. Local
+        commit authorization does not authorize pushing or deployment. When a
+        push is authorized, verify that the intended remote branch matches the
+        local result. Report commit IDs, validation results and limitations,
+        push status when relevant, and remaining worktree changes.
+      </p>
+    </section>
+
+    <section>
       <h2>Completion</h2>
       <p>
         A date is complete only after the <a href="chemrxiv-acquisition.html">acquisition checks</a>
-        account for every expected versioned DOI and its SI, with no unresolved
-        discovery or downloads. Every available main paper must have an audited
-        HTML page based on complete inspection of its in-scope reports, with
+        account for every expected versioned DOI and its SI, including documented
+        acquisition limitations. Every available main paper must have an audited
+        HTML page based on inspection of its available in-scope reports, with
         excluded datasets accounted for. Confirmed withdrawals without a main
         paper remain documented in acquisition notes; do not fabricate a
         transcription page for them. Every finalized paper page must have exactly
