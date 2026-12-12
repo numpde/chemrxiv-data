@@ -1,0 +1,53 @@
+{
+  "posted_date": "2026-08-11",
+  "retrieved_at": "2026-08-24T23:22:27.913634Z",
+  "source": {
+    "name": "Crossref REST API",
+    "endpoint": "https://api.crossref.org/prefixes/10.26434/works",
+    "query": {
+      "filter": "type:posted-content,from-posted-date:2026-08-11,until-posted-date:2026-08-11",
+      "rows": 1000,
+      "select": "DOI,posted"
+    },
+    "pagination": "cursor"
+  },
+  "count": 36,
+  "dois": [
+    "10.26434/chemrxiv.15003910/v4",
+    "10.26434/chemrxiv.15004947/v2",
+    "10.26434/chemrxiv.15005625/v2",
+    "10.26434/chemrxiv.15007286/v1",
+    "10.26434/chemrxiv.15007286/v2",
+    "10.26434/chemrxiv.15007287/v1",
+    "10.26434/chemrxiv.15007288/v1",
+    "10.26434/chemrxiv.15007289/v1",
+    "10.26434/chemrxiv.15007290/v1",
+    "10.26434/chemrxiv.15007291/v1",
+    "10.26434/chemrxiv.15007292/v1",
+    "10.26434/chemrxiv.15007293/v1",
+    "10.26434/chemrxiv.15007294/v1",
+    "10.26434/chemrxiv.15007295/v1",
+    "10.26434/chemrxiv.15007296/v1",
+    "10.26434/chemrxiv.15007297/v1",
+    "10.26434/chemrxiv.15007298/v1",
+    "10.26434/chemrxiv.15007299/v1",
+    "10.26434/chemrxiv.15007300/v1",
+    "10.26434/chemrxiv.15007301/v1",
+    "10.26434/chemrxiv.15007302/v1",
+    "10.26434/chemrxiv.15007303/v1",
+    "10.26434/chemrxiv.15007305/v1",
+    "10.26434/chemrxiv.15007306/v1",
+    "10.26434/chemrxiv.15007307/v1",
+    "10.26434/chemrxiv.15007311/v1",
+    "10.26434/chemrxiv.15007312/v1",
+    "10.26434/chemrxiv.15007313/v1",
+    "10.26434/chemrxiv.15007314/v1",
+    "10.26434/chemrxiv.15007324/v1",
+    "10.26434/chemrxiv.15007325/v1",
+    "10.26434/chemrxiv.15007326/v1",
+    "10.26434/chemrxiv.15007327/v1",
+    "10.26434/chemrxiv.15007328/v1",
+    "10.26434/chemrxiv.15007329/v1",
+    "10.26434/chemrxiv.15007330/v1"
+  ]
+}
