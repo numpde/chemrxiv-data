@@ -36,7 +36,7 @@
 
     <section>
       <h2>Procedure</h2>
-      <p>Inspect every available in-scope source page and draft in bounded batches of related material, normally 5–10 pages or a short series of compound records. Independently check every data-bearing page in its batch; a separate handoff for each page is not required. “Paper page” below means the output HTML document, not a page of the source PDF.</p>
+      <p>Process one versioned DOI at a time. Inspect every in-scope source page and independently check each complete data-bearing unit. Keep one canonical record file per unit; carry its accepted values into the final page. “Paper page” below means the output HTML document, not a page of the source PDF.</p>
       <ol>
         <li>
           <h3>Establish the source set</h3>
@@ -61,7 +61,9 @@
             complete, invent missing values, or mix versions. Keep work that has
             not yet been inspected and checked in a draft outside <code>ext/</code>.
             Resolve source attribution and locator ambiguity before retaining an
-            affected result. The local source set proves only what was acquired
+            affected result. For multiple SI reports, qualify each footer SI citation
+            with its retained filename as specified in the scope; overlapping page
+            labels do not justify leaving results untranscribed. The local source set proves only what was acquired
             for this repository.
           </p>
         </li>
@@ -95,22 +97,105 @@
             notation, conflicting sources, or uncertain assignments.
           </p>
           <p>
-            Give an independent reviewer the batch's source files, explicit
-            physical page list, printed-label mapping, and changed HTML records.
-            Use <a href="../prompts/verify-characterization-page.txt">the source-check prompt</a>
-            for every data-bearing page in that batch. Share already verified
-            method context once; do not require repeated reads of the entire draft.
-            Check all eligible written results, not a sample. Reports without
-            stable locators remain subject to the scope's locator limitation.
+            For PDF batches, use <code>python3 scripts/prepare_pdf_pages.py SOURCE.pdf
+            --pages 42,60-64 --output CACHE</code> from the repository root.
+            It caches text, page previews, and the PDF's embedded images at their
+            original pixel dimensions, including transparency masks. Read dense
+            labels from those images and use the page preview for caption and
+            panel context. Make custom crops only when the cached images do not
+            resolve a specific ambiguity.
+            The rendered page is authoritative: embedded images can contain
+            clipped content and omit overlaid labels or arrows. Check the visible
+            page before assigning a label to a trace or peak; follow an arrow's
+            endpoint rather than the position of its text.
+            Use <code>--rotate 90</code> for vertical labels; this creates
+            reading copies without resampling the original images.
+            The handoff also includes adjacent boundary pages as context. Bind
+            images to their actual captions across page breaks and assign each
+            complete record once; a nearby caption is not automatically the
+            caption for the following image.
+            The image manifest identifies objects reused on other physical pages.
+            When their sample and conditions agree, reuse the accepted panel
+            transcription with all citations; check distinct panels and differing
+            context separately. Identical pixels alone do not establish identical
+            experimental states.
           </p>
           <p>
-            Continue drafting unrelated material in the same paper while a batch
-            is checked. Resolve findings before finalization or before work that
-            depends on them. Recheck disputed scientific fields against the source;
-            routine formatting fixes need no acknowledgment round trip. On a
-            follow-up, check the changed fields and their necessary context rather
-            than repeating an accepted batch. Validate after coherent batches and
-            after final integration, not after each row.
+            Within one DOI, use a coordinator and one extractor/reviewer pair;
+            use a second pair when there are independent source units to keep it
+            busy. The coordinator handles scope decisions, difficult structure
+            construction, and integration. Do not delegate the critical structure
+            work and then independently reconstruct it at the end.
+          </p>
+          <p>
+            Assign one complete unit at a time: normally 2–5 compounds or one
+            short experimental series. Keep continuing records and all eligible
+            panels together. Dense annotations need smaller units than searchable
+            prose; page count alone does not determine batch size. Each assignment
+            names its source pages, prepared cache, canonical records file, and
+            reviewer. Workers return records in the renderer's JSON format.
+          </p>
+          <p>
+            Keep one coordinator-owned manifest listing each unit's source pages,
+            canonical file, current owner, reviewer, and state: queued, extracting,
+            ready, reviewing, correction, or accepted. Store the review result
+            there once. Do not maintain parallel drafting and acceptance lists or
+            a second copy of accepted data. A worker's READY handoff names the
+            completed file and pages, ends that assignment, and transfers ownership
+            to the coordinator. File existence alone is not readiness; the worker
+            leaves the handed-off file unchanged.
+          </p>
+          <p>
+            On READY, queue the batch for its reviewer and give the extractor the
+            next independent unit. Keep one review assignment active per reviewer;
+            hold other ready units in the manifest until that review returns.
+            Do not wait for the whole paper. Reviewers
+            apply <a href="../prompts/verify-characterization-page.txt">the source-check
+            prompt</a> to every data-bearing page and return concise findings,
+            without editing records or producing a competing draft. The coordinator
+            applies corrections to the canonical file and records acceptance.
+            Keep a separate findings document only when the evidence needs one.
+            Routine formatting changes need no acknowledgment round trip;
+            scientific follow-ups check changed or disputed fields only.
+          </p>
+          <p>
+            While workers run, the coordinator completes the critical local work
+            and integrates accepted records. Avoid repeated progress requests,
+            short polling loops, and additional assignments on a unit already
+            being handled. Use the worker's completed handoff to dispatch the next
+            stage. If direct worker messaging is unavailable, return the handoff
+            to the coordinator; do not debug another messaging system.
+            Accepted, unchanged values stay closed. Integration checks fields and
+            citations survive rendering; it is not a third scientific audit.
+          </p>
+          <p>
+            For requested SMILES, prefer embedded structures or an unambiguous
+            name resolved with <code>scripts/opsin.py</code>; retain API responses
+            and warnings. For source drawings, construct and independently check
+            the shared core before deriving dependent compounds. Reuse that
+            accepted core and check each source-defined substitution or state
+            change. Check bond paths, substituent positions, charges, protonation,
+            radical electrons, isotopes and stereochemistry; parsing and matching
+            formulas alone do not establish identity. Recheck the proposed graph
+            before calling a disagreement a source error. Use a focused readable
+            diagram or crop when a bond is ambiguous, and preserve distinct
+            source-supported forms. Keep computed verification properties outside
+            analytical tables. Explain an unassigned graph in its SMILES row:
+            source underspecification or extraction failure. State derivation once
+            in the page header.
+          </p>
+          <p>
+            Assemble accepted records by editing structured data, then run
+            <code>scripts/render_characterization_page.py</code> to render the
+            page and update its dated-index row. Do not write a new HTML formatter
+            for each paper. The renderer handles escaping, citations, canonical
+            serialization and structural validation; it does not choose scope,
+            merge scientific results, infer SMILES or correct values. Preserve
+            scientific grouping and deduplication decisions explicitly in the
+            accepted records. Validate after coherent integration, not every row.
+            Base estimates on observed extraction, review and correction time for
+            comparable units, including remaining structure work and finalization.
+            Report an estimate as uncalibrated until those timings exist.
           </p>
           <p>
             Apply the collection scope record by record, follow the established
@@ -274,6 +359,24 @@
         If only part of a date was processed, report that subset and what remains.
         A commit is a checkpoint, not completion of an unfinished requested batch.
       </p>
+    </section>
+
+    <section>
+      <h2>Rendering accepted records</h2>
+      <p>The input is a JSON list. Each article has a caption, two-string measurement rows, and explicit source-file citations. Values use the collection's Unicode and punctuation conventions; the renderer preserves them verbatim.</p>
+      <pre><code>[
+  {
+    "caption": "Compound identifier and measured state",
+    "rows": [["¹H NMR", "400 MHz, CDCl₃; δ 1.23 (s, 3H)"]],
+    "citations": [{"source": "SI", "file": "paper-si.pdf", "pages": [3]}]
+  }
+]</code></pre>
+      <p>Keep the document opening, bibliography, source-file list, notes and closing header tag in <code>header.html</code>. The renderer supplies the articles and closing document tags. List each citation's file in that header under its source role.</p>
+      <pre><code>python3 scripts/render_characterization_page.py accepted-records.json \
+  --header header.html --output ext/YYYY-MM-DD/ID.html \
+  --index ext/YYYY-MM-DD/index.html \
+  --coverage '✓,—,✓,—,✓×,—,—,—,—,—,—,—,×'</code></pre>
+      <p>The optional index arguments update only this paper's row. All 13 marks must be supplied in index-column order. The command validates the candidate page and dated-index projection before writing either output. A new row is appended; an existing row is updated in place. It does not publish, commit or change the kanban.</p>
     </section>
   </main>
 </body>

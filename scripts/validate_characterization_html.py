@@ -17,12 +17,13 @@ from itertools import zip_longest
 from pathlib import Path
 
 
-INLINE_TAGS = {"title", "p", "h2", "li", "caption", "th", "td", "footer"}
+INLINE_TAGS = {"title", "p", "h1", "h2", "a", "nav", "li", "caption", "th", "td", "footer"}
 VOID_TAGS = {"link", "meta"}
 MARKER_BEFORE_NUMBER = re.compile(r"(?:•◊|•|◊)([ \t]*)(?=[+−-]?(?:\d|\.\d))")
 SOURCE_PRESENTATION_TERM_IN_LABEL = re.compile(r"\b(?:table|fig(?:ure)?)s?\b", re.IGNORECASE)
 HTML_SCRIPT_ELEMENT = re.compile(r"<\s*/?\s*(?:sup|sub)\b", re.IGNORECASE)
 SPACE_GROUP_VALUE = re.compile(r"\bspace group:\s+\S+", re.IGNORECASE)
+JASCO_INSTRUMENT_MODEL = re.compile(r"\bJASCO [A-Za-z]+-\d+\b")
 
 # Scientific text also contains valid baseline digits in compound and sample identifiers.
 # Restrict these patterns to established notation contexts so those digits are not rejected.
@@ -270,6 +271,7 @@ class SemanticValidator:
 
     def __init__(self) -> None:
         self.problems: list[Problem] = []
+        self.si_files: set[str] = set()
 
     def problem(self, node: Node, message: str) -> None:
         self.problems.append(Problem(node.line, message))
@@ -455,14 +457,16 @@ class SemanticValidator:
         seen: set[str] = set()
         for item in elements(listing):
             entry = text_content(item)
-            match = re.fullmatch(r"[^:\n]+: ([^/\\\n]+) — [0-9a-f]{12}", entry)
+            match = re.fullmatch(r"(?P<role>[^:\n]+): (?P<filename>[^/\\\n]+) — [0-9a-f]{12}", entry)
             if not match:
                 self.problem(item, "source entries must name a role, filename and 12-character lowercase SHA-256 prefix")
                 continue
-            filename = match.group(1)
+            filename = match["filename"]
             if filename in seen:
                 self.problem(item, f"source file {filename!r} is listed more than once")
             seen.add(filename)
+            if match["role"] == "SI":
+                self.si_files.add(filename)
 
     def validate_bibliography(self, paragraph: Node, document_year: str | None) -> None:
         """Validate bibliography structure, punctuation, year agreement, and DOI presentation."""
@@ -604,35 +608,55 @@ class SemanticValidator:
             return
 
         labels = [text_content(source) for source, _locator in references]
-        if labels not in (["Main"], ["SI"], ["Main", "SI"]):
-            self.problem(footer, "footer sources must be Main, SI, or Main followed by SI")
+        if "Main" in labels[1:]:
+            self.problem(footer, "cite Main before SI sources")
+        seen_sources: set[str] = set()
         for source, locator in references:
             if source.tag != "cite":
                 self.problem(source, "footer sources must use <cite>")
                 continue
             self.expect_attrs(source, [])
             self.expect_plain_text(source)
+            label = text_content(source)
+            source_key = label
+            if label == "SI":
+                if len(self.si_files) > 1:
+                    self.problem(source, "identify each SI report by its listed filename: SI (filename)")
+                elif self.si_files:
+                    source_key = next(iter(self.si_files))
+            elif label != "Main":
+                qualified = re.fullmatch(r"SI \(([^/\\()\n]+)\)", label)
+                if qualified is None:
+                    self.problem(source, "footer sources must be Main, SI, or SI (listed filename)")
+                elif qualified.group(1) not in self.si_files:
+                    self.problem(source, f"SI filename {qualified.group(1)!r} must appear in the header source list with role SI")
+                else:
+                    source_key = qualified.group(1)
+            if source_key in seen_sources:
+                self.problem(source, "combine page locators for repeated footer sources")
+            seen_sources.add(source_key)
             self.validate_page_locator(footer, locator)
 
     def footer_references(self, footer: Node) -> list[tuple[Node, str]] | None:
-        """Return one or two citation-locator pairs from ordered mixed content."""
+        """Return citation-locator pairs, keeping each report's pagination separate."""
 
         parts = footer.children
-        if len(parts) == 2 and isinstance(parts[0], Node) and isinstance(parts[1], str):
-            return [(parts[0], parts[1])]
-        if (
-            len(parts) == 4
-            and isinstance(parts[0], Node)
-            and isinstance(parts[1], str)
-            and isinstance(parts[2], Node)
-            and isinstance(parts[3], str)
-        ):
-            if not parts[1].endswith("; "):
-                self.problem(footer, "separate Main and SI citations with a semicolon and one space")
+        if not parts or len(parts) % 2:
+            self.problem(footer, "<footer> must contain source and page-locator pairs")
+            return None
+        references = []
+        for index in range(0, len(parts), 2):
+            source, locator = parts[index:index + 2]
+            if not isinstance(source, Node) or not isinstance(locator, str):
+                self.problem(footer, "<footer> must alternate sources and page locators")
                 return None
-            return [(parts[0], parts[1][:-2]), (parts[2], parts[3])]
-        self.problem(footer, "<footer> must contain one or two source and page-locator pairs")
-        return None
+            if index < len(parts) - 2:
+                if not locator.endswith("; "):
+                    self.problem(footer, "separate source citations with a semicolon and one space")
+                    return None
+                locator = locator[:-2]
+            references.append((source, locator))
+        return references
 
     def validate_page_locator(self, footer: Node, locator: Node | str) -> None:
         """Validate page labels and require ``p.`` or ``pp.`` to match cardinality.
@@ -746,6 +770,9 @@ def validate_typographic_scripts(
     if not identifier_value:
         exponent_patterns.append(BASELINE_POSITIVE_UNIT_EXPONENT)
     exponent_text = SPACE_GROUP_VALUE.sub("", rendered_line)
+    # A named instrument such as JASCO V-770 is an identifier, not volts
+    # raised to a negative power. Keep the unit rule active elsewhere.
+    exponent_text = JASCO_INSTRUMENT_MODEL.sub("", exponent_text)
     invalid_exponents = find_invalid_notation(
         exponent_text,
         tuple(exponent_patterns),
