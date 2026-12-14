@@ -8,6 +8,7 @@ typographic conventions without assessing scientific correctness.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from dataclasses import dataclass, field
@@ -17,8 +18,10 @@ from itertools import zip_longest
 from pathlib import Path
 
 
-INLINE_TAGS = {"title", "p", "h1", "h2", "a", "nav", "li", "caption", "th", "td", "footer"}
+INLINE_TAGS = {"title", "p", "h1", "h2", "a", "nav", "li", "caption", "th", "td", "footer", "script"}
 VOID_TAGS = {"link", "meta"}
+SMILES_LABEL = re.compile(r"^SMILES\b", re.IGNORECASE)
+COMPOUND_IDENTITY_LABEL = re.compile(r"^(?:Identifier|Compound|Name|Sample)(?:$| and\b)", re.IGNORECASE)
 MARKER_BEFORE_NUMBER = re.compile(r"(?:•◊|•|◊)([ \t]*)(?=[+−-]?(?:\d|\.\d))")
 SOURCE_PRESENTATION_TERM_IN_LABEL = re.compile(r"\b(?:table|fig(?:ure)?)s?\b", re.IGNORECASE)
 HTML_SCRIPT_ELEMENT = re.compile(r"<\s*/?\s*(?:sup|sub)\b", re.IGNORECASE)
@@ -351,10 +354,18 @@ class SemanticValidator:
         """Validate fixed metadata and return the year when title text matches its form."""
 
         self.expect_attrs(head, [])
-        children = self.expect_children(head, ["meta", "meta", "title", "link"])
+        expected = ["meta", "meta", "title", "link"]
+        if any(node.tag == "script" for node in elements(head)):
+            expected.append("script")
+        children = self.expect_children(head, expected)
         if children is None:
             return None
-        charset, viewport, title, stylesheet = children
+        charset, viewport, title, stylesheet = children[:4]
+        if len(children) == 5:
+            script = children[4]
+            self.expect_attrs(script, [("src", "../../smiles-viewer.js"), ("defer", "defer")])
+            if script.children:
+                self.problem(script, "SMILES viewer script must be external and empty")
         self.expect_attrs(charset, [("charset", "utf-8")])
         self.expect_attrs(
             viewport,
@@ -567,6 +578,16 @@ class SemanticValidator:
             self.validate_formula_fields(label_text, value)
             self.expect_no_terminal_punctuation(label, "measurement label")
             self.expect_no_terminal_punctuation(value, "measurement text")
+
+        labels = [text_content(elements(row)[0]).strip() for row in rows if elements(row)]
+        if len(labels) != len(rows):
+            return
+        identity_end = 0
+        while identity_end < len(labels) and COMPOUND_IDENTITY_LABEL.match(labels[identity_end]):
+            identity_end += 1
+        smiles_positions = [index for index, label in enumerate(labels) if SMILES_LABEL.match(label)]
+        if smiles_positions and smiles_positions != list(range(identity_end, identity_end + len(smiles_positions))):
+            self.problem(rows[smiles_positions[0]], "put SMILES rows first, after compound-identification rows and before measurements")
 
     def validate_formula_fields(self, label_text: str, value: Node) -> None:
         """Check values positionally paired with semicolon-separated formula labels.
@@ -1124,7 +1145,81 @@ def validate_dated_index_projection(path: Path, source: str) -> list[Problem]:
                     f"dated-index title must exactly match the paper title in {href!r}",
                 )
             )
+    problems.extend(validate_processing_states(path, source, linked))
     return sorted(problems, key=lambda problem: (problem.line, problem.message))
+
+
+def validate_processing_states(path: Path, source: str, linked: dict[str, Node]) -> list[Problem]:
+    """Check explicit processing dispositions without inferring them from method marks."""
+    registry = path.parent / "processing.js"
+    if not registry.exists() and 'src="processing.js"' not in source:
+        return []
+    problems: list[Problem] = []
+    if 'src="processing.js"' not in source:
+        problems.append(Problem(1, "index must load its processing.js state record"))
+    prefix = "window.paperProcessingStates = "
+    try:
+        raw = registry.read_text(encoding="utf-8").strip()
+        if not raw.startswith(prefix) or not raw.endswith(";"):
+            raise ValueError("expected window.paperProcessingStates = {...};")
+        states = json.loads(raw[len(prefix):-1])
+        if not isinstance(states, dict):
+            raise ValueError("expected a paper-filename mapping")
+    except (OSError, ValueError) as error:
+        return problems + [Problem(1, f"cannot read processing states: {error}")]
+    for filename in sorted(set(states) - set(linked)):
+        problems.append(Problem(1, f"processing state has no index paper: {filename!r}"))
+    index_parser = DocumentParser()
+    index_parser.feed(source)
+    index_parser.close()
+    marks_by_file = {}
+    for row in (n for n in descendant_elements(index_parser.root) if n.tag == "tr"):
+        anchors = [n for n in descendant_elements(row) if n.tag == "a"]
+        if anchors:
+            marks_by_file[dict(anchors[0].attrs).get("href")] = "".join(
+                text_content(n) for n in descendant_elements(row) if n.tag == "td"
+            )
+    for filename, anchor in linked.items():
+        record = states.get(filename)
+        if not isinstance(record, dict):
+            problems.append(Problem(anchor.line, f"missing processing state for {filename!r}"))
+            continue
+        state = record.get("state")
+        if state not in {"finished", "unfinished", "recorded", "unqualified"}:
+            problems.append(Problem(anchor.line, f"invalid processing state for {filename!r}"))
+        if not isinstance(record.get("basis"), str) or not record["basis"].strip():
+            problems.append(Problem(anchor.line, f"processing state needs a basis for {filename!r}"))
+        if state == "unfinished" and not str(record.get("remaining", "")).strip():
+            problems.append(Problem(anchor.line, f"unfinished paper needs remaining work: {filename!r}"))
+        target = path.parent / filename
+        if not target.is_file():
+            continue
+        parser = DocumentParser()
+        parser.feed(target.read_text(encoding="utf-8"))
+        parser.close()
+        nodes = list(descendant_elements(parser.root))
+        articles = [n for n in nodes if n.tag == "article"]
+        header = next((n for n in nodes if n.tag == "header"), None)
+        note = text_content(header) if header else ""
+        if state == "recorded":
+            if articles:
+                problems.append(Problem(anchor.line, f"recorded-only paper contains transcription articles: {filename!r}"))
+            if not re.search(r"not (?:transcribed|extracted)|left unprocessed|were not extracted", note, re.I):
+                problems.append(Problem(anchor.line, f"recorded-only paper lacks an explicit untranscribed disposition: {filename!r}"))
+            if "Untranscribed data" not in note:
+                problems.append(Problem(anchor.line, f"recorded-only paper must identify the untranscribed data: {filename!r}"))
+        marks = marks_by_file.get(filename, "")
+        if state == "recorded" and "×" not in marks:
+            problems.append(Problem(anchor.line, f"recorded-only paper needs identified untranscribed information: {filename!r}"))
+        if state == "finished" and "×" in marks:
+            if not articles:
+                problems.append(Problem(anchor.line, f"finished assessment has untranscribed results but no transcription: {filename!r}"))
+            elif "Untranscribed data" not in note:
+                problems.append(Problem(anchor.line, f"finished transcription must qualify its marked omissions: {filename!r}"))
+        if state == "finished" and not articles:
+            if not re.search(r"not found|no .*?(?:data|results|measurements)|comput|simulat|theor|literature|review|predic|model|numerical|quantum|DFT|calculation", note, re.I):
+                problems.append(Problem(anchor.line, f"finished paper without transcription needs a qualified no-eligible-data assessment: {filename!r}"))
+    return problems
 
 
 def collect_html_files(paths: list[Path]) -> tuple[list[Path], list[str]]:

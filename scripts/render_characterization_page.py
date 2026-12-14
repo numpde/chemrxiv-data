@@ -20,6 +20,7 @@ from html import escape
 from pathlib import Path
 
 from validate_characterization_html import (
+    COMPOUND_IDENTITY_LABEL, SMILES_LABEL,
     DocumentParser, PAGE_ITEM, descendant_elements, elements, paper_title,
     render_document, text_content, validate_dated_index_projection,
     validate_navigation_text, validate_text,
@@ -56,6 +57,9 @@ def render_page(header: str, records: list[dict]) -> str:
     sources = listed_sources(header)
     if not isinstance(records, list):
         raise ValueError("records must be a JSON list")
+    if any(SMILES_LABEL.match(row[0]) for record in records for row in record.get("rows", [])):
+        if 'src="../../smiles-viewer.js"' not in header:
+            header = header.replace("</head>", '  <script src="../../smiles-viewer.js" defer="defer"></script>\n</head>')
     parts = [header]
     for number, record in enumerate(records, 1):
         if not isinstance(record, dict) or set(record) != {"caption", "rows", "citations"}:
@@ -68,6 +72,14 @@ def render_page(header: str, records: list[dict]) -> str:
         for row in record["rows"]:
             if not isinstance(row, list) or len(row) != 2 or not all(isinstance(v, str) for v in row):
                 raise ValueError(f"record {number}: each row must contain two strings")
+        rows = record["rows"]
+        identity_end = 0
+        while identity_end < len(rows) and COMPOUND_IDENTITY_LABEL.match(rows[identity_end][0].strip()):
+            identity_end += 1
+        remaining = rows[identity_end:]
+        smiles = [row for row in remaining if SMILES_LABEL.match(row[0].strip())]
+        measurements = [row for row in remaining if not SMILES_LABEL.match(row[0].strip())]
+        for row in rows[:identity_end] + smiles + measurements:
             parts.append(f'<tr><th scope="row">{escape(row[0])}</th><td>{escape(row[1])}</td></tr>')
         parts.append("</tbody></table><footer>")
         grouped: dict[tuple[str, str], list[str]] = {}
@@ -97,13 +109,7 @@ def update_index(source: str, filename: str, title: str, marks: list[str]) -> st
     allowed = {"✓", "×", "✓×", "—", "○", "?", "✓?", "×?", "✓×?"}
     if len(marks) != 13 or any(mark not in allowed for mark in marks):
         raise ValueError("coverage requires 13 comma-separated method marks in index-column order")
-    labels = {"✓": "transcribed results", "×": "identified information untranscribed",
-              "—": "none found in inspected material", "○": "unassessed", "?": "unresolved"}
-    cells = []
-    for mark in marks:
-        aria = "; ".join(labels[c] for c in mark)
-        visible = mark.replace("×", '<span class="coverage-cross">×</span>')
-        cells.append(f'<td><span class="coverage-mark" aria-label="{aria}">{visible}</span></td>')
+    cells = [f"<td>{mark}</td>" for mark in marks]
     fragment = f'<table><tbody><tr><th scope="row"><a href="{escape(filename)}">{escape(title)}</a></th>'
     row_root = parse(fragment + "".join(cells) + "</tr></tbody></table>")
     replacement = next(n for n in descendant_elements(row_root) if n.tag == "tr")

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compound characterization data — Esteve et al., 2026</title>
   <link rel="stylesheet" href="../../style.css">
+  <script src="../../smiles-viewer.js" defer="defer"></script>
 </head>
 <body>
   <main>
@@ -35,46 +36,6 @@
           <tr>
             <th scope="row">Sample</th>
             <td>Model nucleophile named Nα-acetyl lysine (Lys) in the prose; the displayed structure contains a methyl ester</td>
-          </tr>
-
-          <tr>
-            <th scope="row">Conditions</th>
-            <td>5 mM Lys, 5 mM aldehyde, 50 mM phosphate buffer adjusted with DCl or NaOD, 295 K, 500 µL D₂O; quantitative ¹H NMR at 500 MHz after 2 h; near-physiological pD range 7.5–8.2 unless specified otherwise</td>
-          </tr>
-
-          <tr>
-            <th scope="row">Quantification basis</th>
-            <td>Characteristic species signals integrated relative to 3-(trimethylsilyl)-1-propanesulfonic acid internal standard; KI = [Imine]/([Aldehyde][Amine]), concentrations in M; KH = [Hydrate]/[Aldehyde]; errors in K are 5 % from NMR integration</td>
-          </tr>
-
-          <tr>
-            <th scope="row">PLP, KI</th>
-            <td>1061 M⁻¹ at pD 11; 28 M⁻¹ at pD 7.6</td>
-          </tr>
-
-          <tr>
-            <th scope="row">A3, hydration and imine detection</th>
-            <td>Complete carbonyl hydration over pD 6.5–8.5; no imine detected up to pD ≈10</td>
-          </tr>
-
-          <tr>
-            <th scope="row">A1–A5, Schiff-base detection</th>
-            <td>None formed the Schiff base at physiological pDs</td>
-          </tr>
-
-          <tr>
-            <th scope="row">A10, KI</th>
-            <td>63 M⁻¹ at pD 8.1</td>
-          </tr>
-
-          <tr>
-            <th scope="row">Salicylaldehyde-series KI</th>
-            <td>A14 6 M⁻¹; A18 9 M⁻¹; A13 11 M⁻¹; A17 19 M⁻¹; A16 28 M⁻¹; A19 210 M⁻¹</td>
-          </tr>
-
-          <tr>
-            <th scope="row">Hydration</th>
-            <td>No A19 hydration detected over the pD range studied, KH &lt;2; PLP KH 162; A10 KH 724</td>
           </tr>
 
           <tr>
@@ -180,6 +141,46 @@
           <tr>
             <th scope="row">SMILES, Lys (drawing only)</th>
             <td>COC(=O)[C@H](CCCCN)NC(C)=O</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Conditions</th>
+            <td>5 mM Lys, 5 mM aldehyde, 50 mM phosphate buffer adjusted with DCl or NaOD, 295 K, 500 µL D₂O; quantitative ¹H NMR at 500 MHz after 2 h; near-physiological pD range 7.5–8.2 unless specified otherwise</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Quantification basis</th>
+            <td>Characteristic species signals integrated relative to 3-(trimethylsilyl)-1-propanesulfonic acid internal standard; KI = [Imine]/([Aldehyde][Amine]), concentrations in M; KH = [Hydrate]/[Aldehyde]; errors in K are 5 % from NMR integration</td>
+          </tr>
+
+          <tr>
+            <th scope="row">PLP, KI</th>
+            <td>1061 M⁻¹ at pD 11; 28 M⁻¹ at pD 7.6</td>
+          </tr>
+
+          <tr>
+            <th scope="row">A3, hydration and imine detection</th>
+            <td>Complete carbonyl hydration over pD 6.5–8.5; no imine detected up to pD ≈10</td>
+          </tr>
+
+          <tr>
+            <th scope="row">A1–A5, Schiff-base detection</th>
+            <td>None formed the Schiff base at physiological pDs</td>
+          </tr>
+
+          <tr>
+            <th scope="row">A10, KI</th>
+            <td>63 M⁻¹ at pD 8.1</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Salicylaldehyde-series KI</th>
+            <td>A14 6 M⁻¹; A18 9 M⁻¹; A13 11 M⁻¹; A17 19 M⁻¹; A16 28 M⁻¹; A19 210 M⁻¹</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Hydration</th>
+            <td>No A19 hydration detected over the pD range studied, KH &lt;2; PLP KH 162; A10 KH 724</td>
           </tr>
         </tbody>
       </table>
@@ -483,6 +484,11 @@
         <caption>mAcH3 with A19 and scavenger E1 — LC-HRMS</caption>
         <tbody>
           <tr>
+            <th scope="row">SMILES, E1</th>
+            <td>CON</td>
+          </tr>
+
+          <tr>
             <th scope="row">Conditions</th>
             <td>40 µM mAcH3, 1 equivalent A19, buffered H₂O, pH 7.4, PBS 10 mM; E1 is O-methylhydroxylamine</td>
           </tr>
@@ -505,11 +511,6 @@
           <tr>
             <th scope="row">5 equivalents E1</th>
             <td>Native mAcH3 2296 m/z, &gt;99 %; imine completely silenced in the prose</td>
-          </tr>
-
-          <tr>
-            <th scope="row">SMILES, E1</th>
-            <td>CON</td>
           </tr>
         </tbody>
       </table>
@@ -2293,6 +2294,11 @@
         <caption>mAcH3 + A19 after 5 eq. β-cyclodextrin scavenger — LC-HRMS</caption>
         <tbody>
           <tr>
+            <th scope="row">SMILES, β-cyclodextrin</th>
+            <td>C([C@@H]1[C@@H]2[C@@H]([C@H]([C@H](O1)O[C@@H]3[C@H](O[C@@H]([C@@H]([C@H]3O)O)O[C@@H]4[C@H](O[C@@H]([C@@H]([C@H]4O)O)O[C@@H]5[C@H](O[C@@H]([C@@H]([C@H]5O)O)O[C@@H]6[C@H](O[C@@H]([C@@H]([C@H]6O)O)O[C@@H]7[C@H](O[C@@H]([C@@H]([C@H]7O)O)O[C@@H]8[C@H](O[C@H](O2)[C@@H]([C@H]8O)O)CO)CO)CO)CO)CO)CO)O)O)O</td>
+          </tr>
+
+          <tr>
             <th scope="row">Method and conditions</th>
             <td>LC-HRMS spectra for a 40 µM solution of mAcH3 + A19 (PBS 1X), after the addition of 5 eq. of β-cyclodextrin as a scavenger</td>
           </tr>
@@ -2316,11 +2322,6 @@
             <th scope="row">Source-labelled chromatogram RT annotations by trace</th>
             <td>Total Scan PDA: 0.18, 0.30, 0.38, 0.51, 0.62, 0.73, 0.85, 0.98, 1.16, 1.33, 1.48, 1.74, 1.88, 2.00, 2.13, 2.29, 2.43, 2.53, 2.69, 2.79, 2.93, 3.08, 3.28, 3.61, 3.97, 4.19, 4.31, 4.46, 4.54, 4.73, 4.88, 4.99, 5.11, 5.24, 5.33, 5.42, 5.84, 5.95, 6.10, 6.22, 6.35 min; TIC-MS: 0.19, 0.28, 0.31, 0.46, 0.62, 0.80, 0.89, 1.12, 1.31, 1.51, 1.52, 1.64, 1.85, 1.99, 2.19, 2.35, 2.48, 2.57, 2.88, 3.00, 3.09, 3.29, 3.40, 3.52, 3.62, 3.79, 3.89, 4.04, 4.18, 4.32, 4.41, 4.56, 4.70, 4.84, 4.88, 4.93, 5.00, 5.08, 5.20, 5.33, 5.48, 5.58, 5.98, 6.09, 6.19, 6.35, 6.50 min; green extracted m/z trace: 0.46, 0.47, 0.61, 0.98, 1.11, 1.21, 1.31, 1.35, 1.50, 1.60, 1.75, 1.89, 2.14, 2.20, 2.35 min; blue extracted m/z trace: 1.50, 1.53, 1.55, 1.62, 2.12, 6.41 min</td>
           </tr>
-
-          <tr>
-            <th scope="row">SMILES, β-cyclodextrin</th>
-            <td>C([C@@H]1[C@@H]2[C@@H]([C@H]([C@H](O1)O[C@@H]3[C@H](O[C@@H]([C@@H]([C@H]3O)O)O[C@@H]4[C@H](O[C@@H]([C@@H]([C@H]4O)O)O[C@@H]5[C@H](O[C@@H]([C@@H]([C@H]5O)O)O[C@@H]6[C@H](O[C@@H]([C@@H]([C@H]6O)O)O[C@@H]7[C@H](O[C@@H]([C@@H]([C@H]7O)O)O[C@@H]8[C@H](O[C@H](O2)[C@@H]([C@H]8O)O)CO)CO)CO)CO)CO)CO)O)O)O</td>
-          </tr>
         </tbody>
       </table>
 
@@ -2332,6 +2333,11 @@
         <caption>LC-HRMS spectrum for a 40 µM solution of mAcH3 + A19 (PBS 1X), after addition of 5 eq. cucurbituril[6] as scavenger</caption>
         <tbody>
           <tr>
+            <th scope="row">SMILES, cucurbituril[6]</th>
+            <td>C1N2C3C4N(C2=O)CN5C6C7N(C5=O)CN8C9C2N(C8=O)CN5C8C%10N(C5=O)CN5C%11C%12N(C5=O)CN5C%13C(N1C5=O)N1CN3C(=O)N4CN6C(=O)N7CN9C(=O)N2CN8C(=O)N%10CN%11C(=O)N%12CN%13C1=O</td>
+          </tr>
+
+          <tr>
             <th scope="row">LC-HRMS extracted-ion chromatogram retention interval (min)</th>
             <td>1.42–1.64</td>
           </tr>
@@ -2339,11 +2345,6 @@
           <tr>
             <th scope="row">Annotated m/z peak labels (source order)</th>
             <td>557.32990; 575.08738; 575.33844; 575.83950; 600.34945; 626.81626; 640.82178; 641.07208; 641.57282; 642.07359; 712.44502; 740.44029; 762.42146; 766.44799; 766.78201; 767.11592; 773.77510; 774.10865; 835.41995; 854.09291; 854.42757; 855.09562; 861.75452; 862.42098; 874.40330; 913.70421; 955.40294; 987.99540; 1014.32917; 1070.03048; 1105.88641; 1148.66806; 1149.16893; 1149.66925; 1203.08060; 1280.63646; 1281.13805; 1281.63947; 1329.59887; 1384.32756; 1412.97848; 1440.63622; 1471.29143; 1500.60242; 1532.33516; 1556.20688; 1592.93862</td>
-          </tr>
-
-          <tr>
-            <th scope="row">SMILES, cucurbituril[6]</th>
-            <td>C1N2C3C4N(C2=O)CN5C6C7N(C5=O)CN8C9C2N(C8=O)CN5C8C%10N(C5=O)CN5C%11C%12N(C5=O)CN5C%13C(N1C5=O)N1CN3C(=O)N4CN6C(=O)N7CN9C(=O)N2CN8C(=O)N%10CN%11C(=O)N%12CN%13C1=O</td>
           </tr>
 
           <tr>
@@ -2361,6 +2362,11 @@
         <caption>LC-HRMS spectrum for a 40 µM solution of mAcH3 + A19 (PBS 1X), after addition of 5 eq. cyclam as scavenger</caption>
         <tbody>
           <tr>
+            <th scope="row">SMILES, cyclam</th>
+            <td>C1CNCCNCCCNCCNC1</td>
+          </tr>
+
+          <tr>
             <th scope="row">LC-HRMS extracted-ion chromatogram retention interval (min)</th>
             <td>1.42–1.65</td>
           </tr>
@@ -2368,11 +2374,6 @@
           <tr>
             <th scope="row">Annotated m/z peak labels (source order)</th>
             <td>557.32947; 575.08727; 575.33820; 575.83927; 628.35702; 640.82159; 641.07188; 641.57256; 642.07348; 712.44426; 740.43987; 766.44768; 766.78184; 767.11560; 773.77492; 774.10803; 811.47832; 835.41926; 854.09258; 854.42720; 855.09512; 861.75398; 862.42069; 874.40297; 915.75608; 977.39998; 1010.61849; 1035.15144; 1067.62298; 1148.66734; 1149.16684; 1168.4426; 1226.20660; 1280.63593; 1281.13648; 1281.63865; 1341.09846; 1369.51667; 1393.21255; 1417.49369; 1440.79026; 1467.15065; 1488.95234; 1529.54921; 1555.81690; 1587.87291</td>
-          </tr>
-
-          <tr>
-            <th scope="row">SMILES, cyclam</th>
-            <td>C1CNCCNCCCNCCNC1</td>
           </tr>
 
           <tr>

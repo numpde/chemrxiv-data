@@ -161,3 +161,43 @@ code {
     overflow: visible;
   }
 }
+
+
+.processing-finished {
+  --processing-color: #b7cbbb;
+  --processing-background: #f3f7f4;
+}
+
+.processing-unfinished {
+  --processing-color: #d5bea8;
+  --processing-background: #fbf5ef;
+}
+
+.processing-recorded {
+  --processing-color: #d1c791;
+  --processing-background: #fbf9ed;
+}
+
+.processing-unqualified {
+  --processing-color: #d0b0b3;
+  --processing-background: #faf2f3;
+}
+
+.coverage-index tbody tr[class*="processing-"] {
+  background: var(--processing-background);
+}
+
+.coverage-index tr[class*="processing-"] th:first-child {
+  box-shadow: inset 2px 0 var(--processing-color);
+}
+
+.smiles-viewer {
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+@media print {
+  .smiles-viewer {
+    display: none;
+  }
+}
